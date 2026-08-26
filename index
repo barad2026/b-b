@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>سایت رزومه شخصی</title>
+
+    <!-- ============================================================
+    🎯 فونت و آیکون‌ها (نیازی به تغییر نداره)
+    ============================================================ -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazir:wght@300;400;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+    <style>
+        /* ============================================================
+           🎨 بخش ۱: رنگ‌ها (تم لایت و دارک)
+           ============================================================ */
+
+        /* ---------- تم روشن (لایت) ---------- */
+        :root {
+            --bg-body: #f8f9fc;
+            --bg-card: #ffffff;
+            --bg-header: #ffffff;
+            --bg-footer: #1a1a2e;
+            --bg-section-alt: #f0f2f7;
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a5568;
+            --text-muted: #a0aec0;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 8px 40px rgba(0, 0, 0, 0.12);
+            --primary-color: #4f46e5;
+            --primary-dark: #4338ca;
+            --progress-bg: #edf2f7;
+            --transition: 0.3s ease;
+            --radius: 16px;
+        }
+
+        /* ---------- تم تاریک (دارک) ---------- */
+        body.dark-mode {
+            --bg-body: #0d1117;
+            --bg-card: #161b22;
+            --bg-header: #0d1117;
+            --bg-footer: #0d1117;
+            --bg-section-alt: #161b22;
+            --text-primary: #f0f6fc;
+            --text-secondary: #c9d1d9;
+            --text-muted: #8b949e;
+            --border-color: #30363d;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            --shadow-hover: 0 8px 40px rgba(0, 0, 0, 0.6);
+            --primary-color: #58a6ff;
+            --primary-dark: #1f6feb;
+            --progress-bg: #30363d;
+        }
+
+        /* ============================================================
+           🧩 بخش ۲: استایل‌های کلی (نیازی به تغییر نداره)
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Vazir', sans-serif;
+            background: var(--bg-body);
+            color: var(--text-primary);
+            direction: rtl;
+            transition: var(--transition);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ---------- دکمه تغییر تم ---------- */
+        .theme-toggle {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: var(--shadow-hover);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1) rotate(20deg);
+            border-color: var(--primary-color);
+        }
+
+        /* ============================================================
+           🏠 بخش ۳: هدر و منو
+           ============================================================ */
+        .header {
+            background: var(--bg-header);
+            border-bottom: 1px solid var(--border-color);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            padding: 6px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+        }
+
+        /* ============================================================
+           👤 بخش ۴: هدر بزرگ (Hero) - اطلاعات شخصی
+           ============================================================ */
+        .hero {
+            padding: 70px 0 60px;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .hero .container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content .badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .hero-content h1 {
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero-content .subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .hero-content .description {
+            font-size: 15px;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin-bottom: 25px;
+            line-height: 1.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Vazir', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* ---------- آواتار (عکس پروفایل) ---------- */
+        .hero-avatar {
+            flex-shrink: 0;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            border: 4px solid var(--border-color);
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 90px;
+            color: var(--primary-color);
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-avatar:hover {
+            transform: scale(1.03);
+            border-color: var(--primary-color);
+        }
+
+        .hero-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* ============================================================
+           📊 بخش ۵: مهارت‌ها
+           ============================================================ */
+        .section-skills {
+            padding: 70px 0;
+            background: var(--bg-section-alt);
+            transition: var(--transition);
+        }
+
+        .section-title {
+            font-size: 30px;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 40px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            padding: 20px 25px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .skill-card .skill-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .skill-card .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--progress-bg);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-card .progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        /* ============================================================
+           💼 بخش ۶: سابقه کاری
+           ============================================================ */
+        .section-experience {
+            padding: 70px 0;
+            background: var(--bg-card);
+            transition: var(--transition);
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            background: var(--bg-section-alt);
+            padding: 25px 30px;
+            border-radius: var(--radius);
+            border-right: 4px solid var(--primary-color);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline-item:hover {
+            transform: translateX(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .timeline-item .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 4px;
+        }
+
+        .timeline-item .exp-header h3 {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+
+        .timeline-item .exp-header .date {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .timeline-item .company {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .timeline-item p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ============================================================
+           🎓 بخش ۷: تحصیلات
+           ============================================================ */
+        .section-education {
+            padding: 70px 0;
+            background: var(--bg-section-alt);
+            transition: var(--transition);
+        }
+
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .edu-card {
+            background: var(--bg-card);
+            padding: 25px 30px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .edu-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .edu-card h3 {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+
+        .edu-card .edu-major {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .edu-card .edu-date {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* ============================================================
+           🖼️ بخش ۸: نمونه کارها
+           ============================================================ */
+        .section-portfolio {
+            padding: 70px 0;
+            background: var(--bg-card);
+            transition: var(--transition);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .portfolio-item {
+            background: var(--bg-section-alt);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .portfolio-item .portfolio-image {
+            height: 180px;
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .portfolio-item .portfolio-body {
+            padding: 18px 22px 22px;
+        }
+
+        .portfolio-item .portfolio-body h4 {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+
+        .portfolio-item .portfolio-body p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin: 4px 0 10px;
+        }
+
+        .portfolio-item .portfolio-body .tag {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 2px 14px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* ============================================================
+           📞 بخش ۹: تماس با من
+           ============================================================ */
+        .section-contact {
+            padding: 70px 0;
+            background: var(--bg-section-alt);
+            transition: var(--transition);
+        }
+
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            background: var(--bg-card);
+            padding: 25px 20px;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .contact-item i {
+            font-size: 32px;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .contact-item h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .contact-item p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* ============================================================
+           🦶 بخش ۱۰: فوتر
+           ============================================================ */
+        .footer {
+            background: var(--bg-footer);
+            color: var(--text-muted);
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .footer span {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .footer .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 12px;
+        }
+
+        .footer .social-links a {
+            color: var(--text-muted);
+            font-size: 20px;
+            transition: var(--transition);
+        }
+
+        .footer .social-links a:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        /* ============================================================
+           📱 بخش ۱۱: پاسخگویی موبایل
+           ============================================================ */
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 15px;
+            }
+            .hero .container {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .hero-content .description {
+                max-width: 100%;
+                margin: 0 auto 20px;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-avatar {
+                width: 160px;
+                height: 160px;
+                font-size: 65px;
+            }
+            .hero-content h1 {
+                font-size: 30px;
+            }
+            .section-title {
+                font-size: 24px;
+            }
+            .timeline-item .exp-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+            .theme-toggle {
+                bottom: 20px;
+                left: 20px;
+                width: 48px;
+                height: 48px;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .hero-avatar {
+                width: 130px;
+                height: 130px;
+                font-size: 55px;
+            }
+            .hero-content h1 {
+                font-size: 26px;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+        }
+
+        /* ============================================================
+           🖨️ بخش ۱۲: حالت چاپ
+           ============================================================ */
+        @media print {
+            .header {
+                position: relative !important;
+                border-bottom: 2px solid #ddd;
+            }
+            .theme-toggle {
+                display: none !important;
+            }
+            body.dark-mode {
+                --bg-body: white !important;
+                --bg-card: white !important;
+                --bg-header: white !important;
+                --bg-footer: #f0f0f0 !important;
+                --bg-section-alt: #f8f8f8 !important;
+                --text-primary: black !important;
+                --text-secondary: #333 !important;
+                --text-muted: #888 !important;
+                --border-color: #ddd !important;
+                --primary-color: #1a1a2e !important;
+                --progress-bg: #eee !important;
+            }
+            .section-skills,
+            .section-experience,
+            .section-education,
+            .section-portfolio,
+            .section-contact {
+                padding: 40px 0 !important;
+            }
+            .skill-card:hover,
+            .edu-card:hover,
+            .portfolio-item:hover,
+            .contact-item:hover {
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+    🎛️ دکمه تغییر تم (دارک/لایت)
+    ============================================================ -->
+    <button class="theme-toggle" id="themeToggle" aria-label="تغییر تم">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- ============================================================
+    🏠 هدر و منو
+    ============================================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">علی <span>محمدی</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">خانه</a></li>
+                <li><a href="#skills">مهارت‌ها</a></li>
+                <li><a href="#experience">سابقه</a></li>
+                <li><a href="#education">تحصیلات</a></li>
+                <li><a href="#portfolio">نمونه کارها</a></li>
+                <li><a href="#contact">تماس</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ============================================================
+    👤 بخش هیرو - اطلاعات شخصی
+    ============================================================ -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">🟢 آماده همکاری</div>
+
+                <!-- =====================================================
+                🟢 بخش ۱۳: تغییر نام و عنوان شغلی
+                ===================================================== -->
+                <h1>سلام، من <span>علی محمدی</span> هستم</h1>
+                <p class="subtitle">توسعه‌دهنده فرانت‌اند | UI/UX Designer</p>
+                <p class="description">
+                    با ۵ سال سابقه کار در پروژه‌های بزرگ و استارتاپ‌ها.
+                    علاقه‌مند به طراحی رابط‌های کاربری زیبا و تجربه کاربری بی‌نقص.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">تماس با من</a>
+                    <a href="#portfolio" class="btn btn-outline">مشاهده نمونه کارها</a>
+                </div>
+            </div>
+
+            <!-- =====================================================
+            🟢 بخش ۱۴: تغییر عکس پروفایل
+            ===================================================== -->
+            <div class="hero-avatar">
+                <!--
+                👇👇👇 اینجا عکس خودت رو قرار بده:
+
+                دو حالت:
+                ۱- عکس در پوشه images:  src="images/photo.jpg"
+                ۲- عکس در اینترنت:        src="https://example.com/photo.jpg"
+
+                🔹 فقط مسیر عکس رو بین "" قرار بده
+                -->
+                <img src="images/images (1).jpg" alt="عکس پروفایل" />
+                <!--
+                🔸 اگر عکس نداری، خط بالا رو کامنت کن و خط پایین رو از کامنت خارج کن:
+                <i class="fas fa-user"></i>
+                -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    📊 بخش مهارت‌ها
+    ============================================================ -->
+    <section class="section-skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">مهارت‌های حرفه‌ای</h2>
+            <p class="section-subtitle">تکنولوژی‌ها و ابزارهایی که با آن‌ها کار می‌کنم</p>
+
+            <!--
+            🟢 بخش ۱۵: تغییر مهارت‌ها و درصدها
+
+            برای هر مهارت:
+            - نام مهارت رو بین <span>HTML &amp; CSS</span> عوض کن
+            - درصد رو دو جا عوض کن:
+              ۱- عدد کنار نام: <span>۹۵٪</span>
+              ۲- عدد داخل style: style="width:95%"
+            -->
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-name"><span>HTML &amp; CSS</span> <span>۹۵٪</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:95%"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name"><span>JavaScript</span> <span>۸۵٪</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name"><span>React</span> <span>۷۵٪</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name"><span>UI/UX Design</span> <span>۸۰٪</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name"><span>Python</span> <span>۶۰٪</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-name"><span>Git &amp; GitHub</span> <span>۷۰٪</span></div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:70%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    💼 بخش سابقه کاری
+    ============================================================ -->
+    <section class="section-experience" id="experience">
+        <div class="container">
+            <h2 class="section-title">سابقه کاری</h2>
+            <p class="section-subtitle">تجربیات من در شرکت‌ها و استارتاپ‌های مختلف</p>
+
+            <!--
+            🟢 بخش ۱۶: تغییر سابقه کاری
+
+            برای هر سابقه:
+            - عنوان شغلی: <h3>...</h3>
+            - تاریخ: <span class="date">...</span>
+            - نام شرکت: <div class="company">...</div>
+            - توضیحات: <p>...</p>
+
+            🔹 برای اضافه کردن سابقه جدید، کل این div رو کپی کن:
+            <div class="timeline-item">...</div>
+            -->
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="exp-header">
+                        <h3>توسعه‌دهنده ارشد فرانت‌اند</h3>
+                        <span class="date">۱۴۰۰ – اکنون</span>
+                    </div>
+                    <div class="company">شرکت دانش‌بنیان نواندیشان</div>
+                    <p>طراحی و پیاده‌سازی داشبوردهای مدیریتی با React و Redux. بهینه‌سازی عملکرد و بهبود تجربه کاربری.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="exp-header">
+                        <h3>طراح UI/UX</h3>
+                        <span class="date">۱۳۹۸ – ۱۴۰۰</span>
+                    </div>
+                    <div class="company">استارتاپ دیجیتال مارکتینگ</div>
+                    <p>طراحی رابط کاربری برای اپلیکیشن موبایل و وب‌سایت. انجام تحقیقات کاربری و تست‌های کاربردپذیری.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="exp-header">
+                        <h3>کارآموز برنامه‌نویسی</h3>
+                        <span class="date">۱۳۹۷ – ۱۳۹۸</span>
+                    </div>
+                    <div class="company">مرکز رشد فناوری اطلاعات</div>
+                    <p>آموزش و پیاده‌سازی پروژه‌های کوچک با HTML، CSS و JavaScript.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    🎓 بخش تحصیلات
+    ============================================================ -->
+    <section class="section-education" id="education">
+        <div class="container">
+            <h2 class="section-title">تحصیلات</h2>
+            <p class="section-subtitle">مدارک تحصیلی و دوره‌های تخصصی</p>
+
+            <!--
+            🟢 بخش ۱۷: تغییر تحصیلات
+
+            برای هر مدرک:
+            - عنوان: <h3>...</h3>
+            - رشته: <div class="edu-major">...</div>
+            - تاریخ و محل: <div class="edu-date">...</div>
+            - توضیحات: <p>...</p>
+
+            🔹 برای اضافه کردن مدرک جدید، کل این div رو کپی کن:
+            <div class="edu-card">...</div>
+            -->
+            <div class="edu-grid">
+                <div class="edu-card">
+                    <h3>کارشناسی مهندسی کامپیوتر</h3>
+                    <div class="edu-major">گرایش نرم‌افزار</div>
+                    <div class="edu-date">دانشگاه صنعتی شریف | ۱۳۹۴ – ۱۳۹۸</div>
+                    <p style="font-size:13px; color:var(--text-secondary); margin-top:6px;">معدل ۱۷.۵</p>
+                </div>
+
+                <div class="edu-card">
+                    <h3>دوره تخصصی UI/UX</h3>
+                    <div class="edu-major">طراحی رابط و تجربه کاربری</div>
+                    <div class="edu-date">دانشگاه تهران | ۱۳۹۹</div>
+                    <p style="font-size:13px; color:var(--text-secondary); margin-top:6px;">مدرک معتبر</p>
+                </div>
+
+                <div class="edu-card">
+                    <h3>دوره React پیشرفته</h3>
+                    <div class="edu-major">توسعه اپلیکیشن با React</div>
+                    <div class="edu-date">فرادرس | ۱۴۰۰</div>
+                    <p style="font-size:13px; color:var(--text-secondary); margin-top:6px;">پروژه‌محور</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    🖼️ بخش نمونه کارها
+    ============================================================ -->
+    <section class="section-portfolio" id="portfolio">
+        <div class="container">
+            <h2 class="section-title">نمونه کارها</h2>
+            <p class="section-subtitle">برخی از پروژه‌هایی که انجام داده‌ام</p>
+
+            <!--
+            🟢 بخش ۱۸: تغییر نمونه کارها
+
+            برای هر پروژه:
+            - آیکون: <i class="fas fa-..."></i>  (از fontawesome.com)
+            - عنوان: <h4>...</h4>
+            - توضیحات: <p>...</p>
+            - تگ: <span class="tag">...</span>
+
+            🔹 برای اضافه کردن پروژه جدید، کل این div رو کپی کن:
+            <div class="portfolio-item">...</div>
+            -->
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-image"><i class="fas fa-laptop-code"></i></div>
+                    <div class="portfolio-body">
+                        <h4>داشبورد مدیریتی</h4>
+                        <p>پنل مدیریت کامل با React و Redux</p>
+                        <span class="tag">React</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-image"><i class="fas fa-mobile-alt"></i></div>
+                    <div class="portfolio-body">
+                        <h4>اپلیکیشن موبایل</h4>
+                        <p>طراحی UI برای اپلیکیشن فروشگاهی</p>
+                        <span class="tag">UI/UX</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-image"><i class="fas fa-shopping-cart"></i></div>
+                    <div class="portfolio-body">
+                        <h4>وب‌سایت فروشگاهی</h4>
+                        <p>سایت فروشگاهی با HTML, CSS, JS</p>
+                        <span class="tag">JavaScript</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-image"><i class="fas fa-blog"></i></div>
+                    <div class="portfolio-body">
+                        <h4>وبلاگ شخصی</h4>
+                        <p>قالب وبلاگ مدرن و واکنش‌گرا</p>
+                        <span class="tag">HTML/CSS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    📞 بخش تماس با من
+    ============================================================ -->
+    <section class="section-contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">تماس با من</h2>
+            <p class="section-subtitle">راه‌های ارتباطی با من</p>
+
+            <!--
+            🟢 بخش ۱۹: تغییر اطلاعات تماس
+
+            برای هر مورد:
+            - شماره: <p>۰۹۱۲-۱۲۳-۴۵۶۷</p>
+            - ایمیل: <p>alimohammadi@email.com</p>
+            - آدرس: <p>تهران، ایران</p>
+            - وب‌سایت: <p>alimohammadi.ir</p>
+            -->
+            <div class="contact-info-grid">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <h4>شماره تماس</h4>
+                    <p>۰۹۱۲-۱۲۳-۴۵۶۷</p>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <h4>ایمیل</h4>
+                    <p>alimohammadi@email.com</p>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>آدرس</h4>
+                    <p>تهران، ایران</p>
+                </div>
+
+                <div class="contact-item">
+                    <i class="fas fa-globe"></i>
+                    <h4>وب‌سایت</h4>
+                    <p>alimohammadi.ir</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    🦶 فوتر
+    ============================================================ -->
+    <footer class="footer">
+        <div class="container">
+            
+
+            <!--
+            🟢 بخش ۲۰: تغییر لینک‌های شبکه‌های اجتماعی
+
+            بین href="#" لینک خودت رو قرار بده
+            -->
+            <div class="social-links">
+                <a href="#" aria-label="لینکدین"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="گیت‌هاب"><i class="fab fa-github"></i></a>
+                <a href="#" aria-label="اینستاگرام"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="توییتر"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="یوتیوب"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+    🛠️ اسکریپت تغییر تم (نیازی به تغییر نداره)
+    ============================================================ -->
+    <script>
+        // ============================================================
+        // 🌗 تغییر تم (دارک/لایت)
+        // ============================================================
+        (function() {
+            const toggleBtn = document.getElementById('themeToggle');
+            const icon = toggleBtn.querySelector('i');
+
+            function setTheme(isDark) {
+                if (isDark) {
+                    document.body.classList.add('dark-mode');
+                    icon.className = 'fas fa-sun';
+                } else {
+                    document.body.classList.remove('dark-mode');
+                    icon.className = 'fas fa-moon';
+                }
+                localStorage.setItem('resume-theme', isDark ? 'dark' : 'light');
+            }
+
+            const savedTheme = localStorage.getItem('resume-theme');
+            if (savedTheme === 'dark') {
+                setTheme(true);
+            } else if (savedTheme === 'light') {
+                setTheme(false);
+            } else {
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                setTheme(prefersDark);
+            }
+
+            toggleBtn.addEventListener('click', function() {
+                const isDark = document.body.classList.contains('dark-mode');
+                setTheme(!isDark);
+            });
+        })();
+    </script>
+
+</body>
+</html>
